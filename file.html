@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What If India Never Partitioned</title>
+<meta name="description" content="An alternate history simulation exploring how the Indian subcontinent might have evolved without partition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #071220;
+  --bg-2: #0f223a;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-2: rgba(255, 255, 255, 0.12);
+  --text: #eaf2ff;
+  --muted: #b6c7e6;
+  --primary: #3fb8ff;
+  --primary-2: #79d2ff;
+  --accent: #2ce5b8;
+  --ring: rgba(63, 184, 255, 0.35);
+  --border: rgba(255, 255, 255, 0.18);
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+body.light {
+  --bg: #f3f7ff;
+  --bg-2: #e4eefb;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-2: rgba(255, 255, 255, 0.94);
+  --text: #0f1c2f;
+  --muted: #496083;
+  --primary: #1f78f0;
+  --primary-2: #5799ff;
+  --accent: #008f69;
+  --ring: rgba(31, 120, 240, 0.22);
+  --border: rgba(15, 28, 47, 0.1);
+  --shadow: 0 12px 32px rgba(10, 24, 47, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  background:
+    radial-gradient(40rem 20rem at 10% -10%, rgba(63, 184, 255, 0.22), transparent 60%),
+    radial-gradient(34rem 18rem at 96% 0%, rgba(44, 229, 184, 0.12), transparent 60%),
+    linear-gradient(155deg, var(--bg), var(--bg-2));
+  transition: background 240ms ease, color 240ms ease;
+  overflow-x: hidden;
+  padding-top: 92px;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+}
+
+p {
+  margin: 0 0 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 9999;
+  background: #fff;
+  color: #111;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 28px));
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0.92;
+  border-bottom: 2px solid transparent;
+  padding: 6px 3px;
+  transition: color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.active {
+  color: var(--primary-2);
+  border-color: var(--primary-2);
+  opacity: 1;
+}
+
+.toggle {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #fff;
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.toggle:hover,
+.toggle:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+.hero {
+  min-height: 86vh;
+  border: 1px solid var(--border);
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto 30px;
+  border-radius: 22px;
+  padding: 120px 18px 90px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(125deg, rgba(7, 18, 32, 0.42), rgba(6, 15, 26, 0.58)),
+    linear-gradient(-45deg, #11376f, #174982, #0f2d4e, #091a2d);
+  background-size: 270% 270%;
+  animation: gradientShift 14s ease infinite;
+  box-shadow: var(--shadow);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+
+.particles {
+  position: absolute;
+  inset: -45% -45% auto auto;
+  width: 190%;
+  height: 190%;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.24;
+  animation: particles 65s linear infinite;
+}
+
+@keyframes particles {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-500px, -500px); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6.2vw, 4.4rem);
+  margin-bottom: 12px;
+  text-shadow: 0 0 22px rgba(63, 184, 255, 0.45);
+}
+
+.hero p {
+  max-width: 780px;
+  margin: 0 auto 18px;
+  font-size: clamp(1rem, 2vw, 1.24rem);
+  color: #d9e9ff;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+section {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto 24px;
+  padding: 36px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.section-subtitle {
+  color: var(--muted);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card {
+  margin-top: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.stats {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.stat {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+  background: linear-gradient(140deg, rgba(63, 184, 255, 0.12), rgba(44, 229, 184, 0.07));
+  color: var(--primary-2);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  font-weight: 800;
+}
+
+.timeline {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0 0 0 18px;
+  border-left: 3px solid var(--primary);
+}
+
+.timeline li {
+  position: relative;
+  margin: 0 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  background: var(--surface-2);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 5px var(--ring);
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 14px;
+}
+
+.scenario {
+  cursor: pointer;
+  transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
+}
+
+.scenario:hover {
+  transform: translateY(-3px);
+  border-color: rgba(63, 184, 255, 0.45);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+#result {
+  margin-top: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 18px;
+  background: rgba(7, 18, 32, 0.52);
+}
+
+#result h3 {
+  margin-top: 0;
+}
+
+#result ul {
+  margin: 8px 0 0;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.impact-grid .card h3 {
+  font-size: 1.1rem;
+}
+
+.map-wrap {
+  position: relative;
+}
+
+.map {
+  width: 100%;
+  max-width: 760px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.map:hover {
+  transform: scale(1.01);
+  filter: brightness(1.04);
+}
+
+.conclusion-note {
+  font-weight: 700;
+  color: var(--primary-2);
+}
+
+footer {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto 20px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(63, 184, 255, 0.32), transparent 70%);
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 940px) {
+  body {
+    padding-top: 116px;
+  }
+
+  nav {
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 78vh;
+    padding-top: 108px;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
+
+  section {
+    padding: 28px 16px;
+  }
+}
+</style>
+</head>
+<div id="login-overlay" style="position:fixed; inset:0; z-index:9999; background:#071220; display:flex; align-items:center; justify-content:center; font-family:sans-serif;">
+  <div style="background:rgba(255,255,255,0.08); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.18); border-radius:24px; padding:40px; width:350px; text-align:center; color:#fff; box-shadow:0 20px 45px rgba(0,0,0,0.35);">
+    <h2 style="margin-bottom:10px;">Simulator Access</h2>
+    <p style="color:#b6c7e6; font-size:0.9rem; margin-bottom:20px;">Enter credentials to initialize</p>
+    <input type="text" id="username" placeholder="Username (Admin)" style="width:100%; padding:12px; margin-bottom:15px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.3); color:#fff; outline:none;">
+    <input type="password" id="password" placeholder="Password (1234)" style="width:100%; padding:12px; margin-bottom:15px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.3); color:#fff; outline:none;">
+    <button onclick="validateLogin()" style="width:100%; padding:12px; border:none; border-radius:10px; background:linear-gradient(120deg, #3fb8ff, #2ce5b8); color:#fff; font-weight:800; cursor:pointer;">START SIMULATION</button>
+    <p id="login-error" style="color:#ff5f5f; font-size:0.8rem; margin-top:15px; display:none;">Access Denied. Try again.</p>
+  </div>
+</div>
+<body>
+<a href="#home" class="skip-link">Skip to content</a>
+<div class="cursor-glow" id="glow"></div>
+
+<nav>
+  <div class="brand">Alternate History Simulator</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#history">History</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#scenario">Scenario</a>
+    <a href="#impacts">Impacts</a>
+    <a href="#map">Map</a>
+    <a href="#conclusion">Conclusion</a>
+    <button type="button" class="toggle" onclick="toggleMode()">Dark/Light</button>
+  </div>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <div class="particles"></div>
+    <div class="hero-inner">
+      <h1>What If India Never Partitioned?</h1>
+      <p>Explore a structured alternate-history simulation of politics, economy, society, and strategic influence in an undivided South Asian federation.</p>
+    </div>
+  </section>
+
+  <section id="history" class="reveal">
+    <h2>History Module</h2>
+    <p class="section-subtitle">Context behind the 1947 partition and the counterfactual baseline for this simulation.</p>
+
+    <div class="card">
+      <p>The partition of India in 1947 followed decades of colonial pressure, communal tensions, and political disagreements among major leadership blocs. In this project, we model an alternative where partition is avoided through a power-sharing federal settlement.</p>
+      <p>Under this scenario, regions such as Punjab, Bengal, Sindh, and the princely states are integrated into a single constitutional framework. The central question is not whether conflict disappears, but whether conflict is managed institutionally rather than through territorial division.</p>
+      <p>This allows us to examine possible long-term effects on state capacity, development spending, social cohesion, and geopolitical leverage while also acknowledging ongoing internal risks from linguistic, regional, and class tensions.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat" id="stat1">0</div>
+      <div class="stat" id="stat2">0</div>
+      <div class="stat" id="stat3">0</div>
+    </div>
+  </section>
+
+  <section id="timeline" class="reveal">
+    <h2>Timeline Module</h2>
+    <p class="section-subtitle">A simplified alternate trajectory from independence to globalization.</p>
+    <ul class="timeline">
+      <li><strong>1947:</strong> Independence without partition. Princely states and provinces integrate under a federal constitutional settlement.</li>
+      <li><strong>1947-1960:</strong> National planning scales faster due to unified rail, river, and port systems with fewer trade disruptions.</li>
+      <li><strong>1960s:</strong> Lower interstate military pressure allows heavier investment in irrigation, education, and industrial capacity.</li>
+      <li><strong>1970-1980:</strong> Integrated coastline and inland logistics support accelerated manufacturing and wider internal market expansion.</li>
+      <li><strong>1990 onward:</strong> Liberalization across one large market boosts global competitiveness, services growth, and soft-power reach.</li>
+    </ul>
+  </section>
+
+  <section id="scenario" class="reveal">
+    <h2>Scenario Simulation Module</h2>
+    <p class="section-subtitle">Click any scenario to view outcomes and potential trade-offs.</p>
+
+    <div class="scenario-grid">
+      <div class="card scenario" onclick="showOutcome('political')">
+        <h3>Political Unity</h3>
+        <p>A broader federal compact may reduce border conflict while increasing the need for strong coalition governance and constitutional safeguards.</p>
+      </div>
+
+      <div class="card scenario" onclick="showOutcome('economic')">
+        <h3>Economic Growth</h3>
+        <p>Combined resource corridors, ports, and labor markets could increase scale, productivity, and trade continuity over decades.</p>
+      </div>
+
+      <div class="card scenario" onclick="showOutcome('cultural')">
+        <h3>Social Harmony</h3>
+        <p>Avoiding mass displacement may deepen intercommunity exchange, though identity management remains essential in a large federation.</p>
+      </div>
+    </div>
+
+    <div id="result">Click a scenario card to explore...</div>
+  </section>
+
+  <section id="impacts" class="reveal">
+    <h2>Impacts Module</h2>
+    <p class="section-subtitle">Three impact domains are evaluated side by side.</p>
+
+    <div class="impact-grid">
+      <div class="card">
+        <h3>Political Impact</h3>
+        <p>A unified state could develop stronger federal institutions, improved strategic depth, and more continuity in long-term public policy, if power-sharing remains credible.</p>
+      </div>
+
+      <div class="card">
+        <h3>Economic Impact</h3>
+        <p>A single market with integrated agricultural belts, ports, and energy routes may improve capital formation and reduce duplication in defense-led spending.</p>
+      </div>
+
+      <div class="card">
+        <h3>Social Impact</h3>
+        <p>Lower forced migration could preserve social networks and cultural hybridity, but governance would still need to manage diverse linguistic and regional demands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="reveal">
+    <h2>Map Module</h2>
+    <p class="section-subtitle">Visual concept of a unified subcontinental federation.</p>
+    <div class="card map-wrap">
+      <img src="india-map.jpg" alt="Concept map of a unified South Asian federation" class="map" onclick="alert('Unified South Asian Federation Zone')">
+    </div>
+  </section>
+
+  <section id="conclusion" class="reveal">
+    <h2>Conclusion Module</h2>
+    <div class="card">
+      <p>This alternate-history model suggests that an undivided India may have achieved earlier scale advantages in governance, trade, and strategic influence, while still facing serious internal coordination challenges.</p>
+      <p class="conclusion-note">Final takeaway: unity could improve capacity, but stability would still depend on inclusive institutions.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  function validateLogin() {
+  const user = document.getElementById('username').value;
+  const pass = document.getElementById('password').value;
+  const error = document.getElementById('login-error');
+
+  // Credentials: Admin / 1234
+  if (user === 'IINTM' && pass === 'Surya') {
+    document.getElementById('login-overlay').style.display = 'none';
+    // If your main content is hidden by default, reveal it here:
+    // document.getElementById('main-content').style.display = 'block'; 
+  } else {
+    error.style.display = 'block';
+  }
+}
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+
+const revealSections = document.querySelectorAll(".reveal");
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+  });
+}, { threshold: 0.15 });
+
+revealSections.forEach((section) => revealObserver.observe(section));
+
+const navLinks = document.querySelectorAll(".nav-links a");
+const sectionMap = Array.from(navLinks).map((link) => {
+  const id = link.getAttribute("href");
+  return { link, section: document.querySelector(id) };
+});
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    sectionMap.forEach(({ link, section }) => {
+      if (section === entry.target) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  });
+}, { threshold: 0.55 });
+
+sectionMap.forEach(({ section }) => {
+  if (section) navObserver.observe(section);
+});
+
+function showOutcome(type) {
+  const result = document.getElementById("result");
+
+  if (type === "political") {
+    result.innerHTML = `
+      <h3>Political Unity</h3>
+      <p>A unified constitutional framework could reduce interstate rivalry and improve policy continuity, but only if representation remains balanced across regions and communities.</p>
+      <ul>
+        <li>Higher centre-state policy coordination</li>
+        <li>Potentially lower border militarization</li>
+        <li>Greater diplomatic leverage in South Asia</li>
+        <li>Need for strong federal conflict-resolution systems</li>
+      </ul>
+    `;
+  } else if (type === "economic") {
+    result.innerHTML = `
+      <h3>Economic Growth</h3>
+      <p>A large uninterrupted market with integrated ports and supply chains could accelerate industrialization, trade efficiency, and long-run productivity.</p>
+      <ul>
+        <li>Unified transport and logistics corridors</li>
+        <li>Stronger agricultural-to-industry linkages</li>
+        <li>Higher market depth for investment</li>
+        <li>Earlier emergence as a regional growth engine</li>
+      </ul>
+    `;
+  } else if (type === "cultural") {
+    result.innerHTML = `
+      <h3>Social and Cultural Integration</h3>
+      <p>Without partition-level displacement, social trust and cultural exchange may have deepened, though identity balancing would remain central to stability.</p>
+      <ul>
+        <li>Lower communal fragmentation pressure</li>
+        <li>Richer cross-regional cultural networks</li>
+        <li>Broader linguistic coexistence</li>
+        <li>Continued need for inclusive civil institutions</li>
+      </ul>
+    `;
+  }
+}
+
+let s1 = 0;
+let s2 = 0;
+let s3 = 0;
+
+const statsTimer = setInterval(() => {
+  if (s1 < 90) {
+    s1++;
+    document.getElementById("stat1").innerText = s1 + "% Stability";
+  }
+  if (s2 < 150) {
+    s2++;
+    document.getElementById("stat2").innerText = s2 + "M Trade Index";
+  }
+  if (s3 < 75) {
+    s3++;
+    document.getElementById("stat3").innerText = s3 + "% Cultural Unity";
+  }
+  if (s1 >= 90 && s2 >= 150 && s3 >= 75) {
+    clearInterval(statsTimer);
+  }
+}, 30);
+
+const glow = document.getElementById("glow");
+window.addEventListener("mousemove", (event) => {
+  glow.style.left = event.clientX + "px";
+  glow.style.top = event.clientY + "px";
+});
+</script>
+</body>
+</html>
